@@ -5,159 +5,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Is Your Pharma Data Training Your Vendor's AI?</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;color:#e2e8f0}
-.hero{background:linear-gradient(135deg,#1e293b 0%,#0f172a 50%,#1e1b4b 100%);padding:60px 40px;text-align:center;border-bottom:3px solid #ef4444}
-.hero h1{font-size:36px;font-weight:800;background:linear-gradient(90deg,#f87171,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
-.hero p{font-size:16px;color:#94a3b8;max-width:700px;margin:0 auto}
-.hero .badge{display:inline-block;background:#ef4444;color:white;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-top:16px}
-.container{max-width:1100px;margin:0 auto;padding:30px 20px}
-.alert-box{background:linear-gradient(135deg,#7f1d1d,#991b1b);border:1px solid #ef4444;border-radius:12px;padding:24px;margin-bottom:30px}
-.alert-box h2{color:#fca5a5;font-size:20px;margin-bottom:12px}
-.alert-box p{color:#fecaca;font-size:14px;line-height:1.7}
-.vendor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:30px}
-.vendor-card{background:#1e293b;border-radius:12px;padding:20px;border:1px solid #334155;transition:transform 0.2s}
-.vendor-card:hover{transform:translateY(-2px)}
-.vendor-card .v-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.vendor-card .v-name{font-size:18px;font-weight:700;color:#f8fafc}
-.risk-high{background:#ef4444;color:white;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:700}
-.risk-med{background:#f59e0b;color:#1e293b;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:700}
-.risk-unk{background:#6b7280;color:white;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:700}
-.vendor-card .v-status{font-size:13px;color:#94a3b8;margin-bottom:8px;line-height:1.6}
-.vendor-card .v-status strong{color:#fbbf24}
-.vendor-card .v-action{font-size:12px;color:#67e8f9;background:#0e7490;padding:6px 12px;border-radius:6px;display:inline-block;margin-top:8px}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:30px}
-.stat{background:#1e293b;border-radius:12px;padding:20px;text-align:center;border:1px solid #334155}
-.stat .num{font-size:36px;font-weight:800;color:#f87171}
-.stat .lbl{font-size:12px;color:#94a3b8;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
-.section{background:#1e293b;border-radius:12px;padding:24px;margin-bottom:20px;border:1px solid #334155}
-.section h2{font-size:20px;font-weight:700;color:#f8fafc;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.risk-item{background:#0f172a;border-radius:8px;padding:16px;margin-bottom:10px;border-left:4px solid #ef4444}
-.risk-item h3{font-size:15px;font-weight:700;color:#fbbf24;margin-bottom:6px}
-.risk-item p{font-size:13px;color:#cbd5e1;line-height:1.6}
-.reg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.reg-card{background:#0f172a;border-radius:8px;padding:14px;border:1px solid #334155}
-.reg-card .r-name{font-size:14px;font-weight:700;color:#67e8f9;margin-bottom:4px}
-.reg-card .r-date{font-size:11px;color:#f59e0b;margin-bottom:6px}
-.reg-card .r-desc{font-size:12px;color:#94a3b8;line-height:1.5}
-.action-list{counter-reset:action}
-.action-item{background:#0f172a;border-radius:8px;padding:14px 14px 14px 50px;margin-bottom:8px;position:relative;border:1px solid #334155}
-.action-item::before{counter-increment:action;content:counter(action);position:absolute;left:14px;top:14px;background:#3b82f6;color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
-.action-item .a-title{font-size:14px;font-weight:600;color:#f8fafc;margin-bottom:4px}
-.action-item .a-desc{font-size:12px;color:#94a3b8}
-.chart-bar{display:flex;align-items:center;margin-bottom:8px}
-.chart-bar .bar-label{width:140px;font-size:12px;color:#94a3b8;text-align:right;padding-right:12px;flex-shrink:0}
-.chart-bar .bar-track{flex:1;height:28px;background:#0f172a;border-radius:4px;overflow:hidden}
-.chart-bar .bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:10px;font-size:11px;font-weight:700;color:white}
-.sources{margin-top:30px;padding:20px;background:#1e293b;border-radius:12px;border:1px solid #334155}
-.sources h3{font-size:16px;color:#f8fafc;margin-bottom:12px}
-.sources a{display:block;font-size:12px;color:#67e8f9;text-decoration:none;padding:4px 0;border-bottom:1px solid #1e293b}
-.sources a:hover{color:#fbbf24}
-footer{text-align:center;padding:30px;color:#475569;font-size:11px}
-@media(max-width:768px){.hero h1{font-size:24px}.stats-row{grid-template-columns:repeat(2,1fr)}.vendor-grid{grid-template-columns:1fr}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; background: #fafaf8; color: #2c2c2c; line-height: 1.8; }
+.page { max-width: 780px; margin: 0 auto; padding: 40px 24px 60px; }
+h1 { font-size: 32px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; line-height: 1.3; }
+h2 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #e0e0e0; }
+h3 { font-size: 17px; font-weight: 700; color: #333; margin: 28px 0 10px; }
+p { margin-bottom: 14px; font-size: 16px; }
+.subtitle { font-size: 18px; color: #666; margin-bottom: 6px; font-style: italic; }
+.meta { font-size: 13px; color: #999; margin-bottom: 36px; }
+.divider { border: none; border-top: 1px solid #e0e0e0; margin: 36px 0; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 24px; font-size: 14px; font-family: -apple-system, sans-serif; }
+th { background: #f0f0f0; text-align: left; padding: 10px 12px; font-weight: 700; border: 1px solid #ddd; font-size: 13px; }
+td { padding: 10px 12px; border: 1px solid #ddd; vertical-align: top; }
+tr:nth-child(even) { background: #fafafa; }
+.highlight { background: #fff3f3; border-left: 3px solid #c0392b; padding: 16px 20px; margin: 20px 0; font-size: 15px; }
+.action-box { background: #f0f7f0; border-left: 3px solid #27ae60; padding: 16px 20px; margin: 20px 0; font-size: 15px; }
+.source { font-size: 13px; color: #666; margin-bottom: 6px; }
+.source a { color: #2980b9; text-decoration: none; }
+.source a:hover { text-decoration: underline; }
+footer { text-align: center; font-size: 12px; color: #aaa; margin-top: 48px; padding-top: 24px; border-top: 1px solid #e0e0e0; }
+@media(max-width:600px) { .page { padding: 20px 16px; } h1 { font-size: 24px; } }
 </style>
 </head>
 <body>
-<div class="hero">
-<h1>Is Your Pharma Data Training Your Vendor's AI?</h1>
-<p>A research briefing on SaaS vendor AI data practices in pharmaceutical manufacturing. What quality and IT leaders need to know.</p>
-<div class="badge">1,044 sources analyzed across 120 searches</div>
-</div>
-<div class="container">
-<div class="alert-box">
-<h2>The Short Answer: Yes, This Is Happening</h2>
-<p>Salesforce was confirmed using customer data to train "global predictive AI models" via a hidden setting. Slack confirmed using customer messages for AI training. Microsoft 365 Copilot indexes enterprise content including pharma SOPs and batch records. 83% of pharmaceutical organizations have a compliance gap in AI data security.</p>
-</div>
-<div class="stats-row">
-<div class="stat"><div class="num">83%</div><div class="lbl">Pharma orgs with AI data compliance gaps</div></div>
-<div class="stat"><div class="num">99%</div><div class="lbl">Orgs with sensitive data exposed to AI</div></div>
-<div class="stat"><div class="num">90%</div><div class="lbl">With files accessible via Copilot</div></div>
-<div class="stat"><div class="num">12%</div><div class="lbl">Who list compliance as top AI concern</div></div>
-</div>
-<div class="section">
-<h2>Vendor Risk Assessment</h2>
-<div class="vendor-grid">
-<div class="vendor-card"><div class="v-header"><div class="v-name">Salesforce</div><span class="risk-high">HIGH RISK</span></div><div class="v-status"><strong>Confirmed:</strong> Uses customer data to train global predictive AI models. Hidden opt-out setting discovered by community in 2024. Retains data up to 30 days after opt-out.</div><div class="v-action">Verify opt-out toggle in Setup immediately</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">Slack</div><span class="risk-high">HIGH RISK</span></div><div class="v-status"><strong>Confirmed:</strong> Customer messages, files, and content used for AI/ML model training. Disclosed after community backlash. Quality discussions may be in training data.</div><div class="v-action">Review Slack AI settings, consider data exposure</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">Microsoft 365</div><span class="risk-med">MEDIUM-HIGH</span></div><div class="v-status"><strong>Indexes, not trains:</strong> Copilot indexes SharePoint, Teams, OneDrive. Claims not training on data, but 90% have sensitive files accessible. SOPs and batch records at risk.</div><div class="v-action">Audit Copilot access controls for GxP content</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">SAP</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Claims protection:</strong> Tenant isolation, no external sharing, LLMs don't retain I/O. But reserves right to use anonymized data "with consent" for model improvement.</div><div class="v-action">Request written Joule data usage confirmation</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">Veeva</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Unclear:</strong> AI Agents launched Dec 2025. Pharma-first positioning but limited public documentation on AI data practices post-Salesforce split.</div><div class="v-action">Request AI data governance documentation</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">Oracle</div><span class="risk-unk">UNKNOWN</span></div><div class="v-status"><strong>Insufficient documentation:</strong> Oracle Cloud ERP AI data usage policies for pharma manufacturing are not publicly documented in detail.</div><div class="v-action">Include in next vendor qualification audit</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">Medidata (Dassault)</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Clinical EDC:</strong> Acorn AI uses real-world and clinical data for synthetic control arms. Medidata Rave hosts clinical trial data for hundreds of pharma sponsors. AI features expanding.</div><div class="v-action">Audit Acorn AI data usage for your trials</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">IQVIA</div><span class="risk-med">MEDIUM-HIGH</span></div><div class="v-status"><strong>Massive data:</strong> IQVIA holds the world's largest collection of healthcare data. Connected Intelligence and OCE platforms use AI. Real-world data commercially aggregated.</div><div class="v-action">Verify data anonymization for your datasets</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">MasterControl / TrackWise</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>QMS data:</strong> Deviation, CAPA, batch record data in cloud QMS. Both vendors adding AI features. Data governance for AI use not publicly documented.</div><div class="v-action">Request AI data policy from QMS vendor</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">IT Service Providers</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Access risk:</strong> TCS, Cognizant, Infosys, Accenture, Deloitte have deep access to client pharma systems during implementation and support. AI training on client data patterns is a concern.</div><div class="v-action">Review MSA AI clauses with service providers</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">LIMS Vendors</div><span class="risk-unk">UNKNOWN</span></div><div class="v-status"><strong>Lab data:</strong> LabWare, Thermo Fisher SampleManager, STARLIMS hold analytical and stability data. AI features being added but data policies unclear.</div><div class="v-action">Include in vendor qualification audit</div></div>
-<div class="vendor-card"><div class="v-header"><div class="v-name">PV / Safety Vendors</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Safety data:</strong> ArisGlobal, Oracle Argus hold pharmacovigilance case data. AI-powered signal detection uses aggregated safety data across customers.</div><div class="v-action">Verify safety data isolation and AI training policies</div></div></div></div>
-<div class="section">
-<h2>The Five Risks for Pharma Quality Leaders</h2>
-<div class="risk-item"><h3>Risk 1: GxP Manufacturing Data in Training Pipelines</h3><p>Batch records, deviation data, CAPA records, and process parameters in ERP systems may flow into vendor AI training. Ask your vendor: "Does any component of your AI use our tenant data for training models that serve other customers?"</p></div>
-<div class="risk-item"><h3>Risk 2: Competitive Intelligence Leakage</h3><p>Deviation rates, OOS frequencies, and batch failure patterns are competitively sensitive. A vendor AI trained on data from 50 pharma companies effectively knows the quality profile of the entire industry.</p></div>
-<div class="risk-item"><h3>Risk 3: Contract Gaps (Pre-AI MSAs)</h3><p>Most SaaS agreements written before 2024 don't address AI training data usage. "Service improvement" clauses may permit AI training without explicit consent. Review your MSA, DPA, and SOW.</p></div>
-<div class="risk-item"><h3>Risk 4: The 83% Compliance Gap</h3><p>83% of pharma organizations have compliance gaps in AI data security. Only 12% list compliance violations as a top AI concern. The gap between vendor practices and regulatory expectations is widening.</p></div>
-<div class="risk-item"><h3>Risk 5: Regulatory Expectations Are Crystallizing</h3><p>EU GMP Annex 22, FDA CSA, ISPE GAMP AI Guide, and the EU AI Act all require documented AI data governance. If an inspector asks "how do you know your vendor isn't using your GxP data for AI?" you need documented evidence.</p></div>
-</div>
-<div class="section">
-<h2>Regulatory Landscape (2024-2026)</h2>
-<div class="reg-grid">
-<div class="reg-card"><div class="r-name">EU GMP Annex 22</div><div class="r-date">July 2025 (Draft)</div><div class="r-desc">First GMP-specific AI regulation. Requires documented data governance for AI in GMP environments.</div></div>
-<div class="reg-card"><div class="r-name">FDA CSA</div><div class="r-date">September 2025 (Final)</div><div class="r-desc">Risk-based software assurance. Applies to vendor-hosted AI features in GxP systems.</div></div>
-<div class="reg-card"><div class="r-name">ISPE GAMP AI Guide</div><div class="r-date">July 2025</div><div class="r-desc">Requires supplier qualification for cloud-hosted AI including data integrity in service agreements.</div></div>
-<div class="reg-card"><div class="r-name">EU AI Act</div><div class="r-date">August 2024</div><div class="r-desc">High-risk AI systems require training data transparency. Pharma quality may qualify as high-risk.</div></div>
-</div></div>
-<div class="section">
-<h2>What To Do Now</h2>
-<div class="action-list">
-<div class="action-item"><div class="a-title">Audit all vendor contracts for AI data clauses</div><div class="a-desc">Review MSA, DPA, SOW for AI training data rights, opt-out mechanisms, and notification requirements</div></div>
-<div class="action-item"><div class="a-title">Check Salesforce/Slack opt-out settings immediately</div><div class="a-desc">Verify the AI data training toggle is turned off in Setup for all Salesforce products</div></div>
-<div class="action-item"><div class="a-title">Request written AI data policy from SAP</div><div class="a-desc">Get explicit confirmation on how Joule and embedded AI features handle your GxP data</div></div>
-<div class="action-item"><div class="a-title">Audit Microsoft Copilot access controls</div><div class="a-desc">Review which SharePoint sites containing GxP docs are accessible through Copilot</div></div>
-<div class="action-item"><div class="a-title">Draft an AI Data Usage Addendum for vendor contracts</div><div class="a-desc">Cover training data rights, opt-out, retention post-training, and notification for AI deployment</div></div>
-<div class="action-item"><div class="a-title">Update vendor qualification questionnaires</div><div class="a-desc">Add AI data governance assessment to qualification and requalification processes</div></div>
-<div class="action-item"><div class="a-title">Brief quality leadership on regulatory expectations</div><div class="a-desc">Align on Annex 22, CSA, and GAMP AI Guide requirements for vendor-hosted AI</div></div>
-</div></div>
-<div class="section">
-<h2>Research Coverage (1,044 Sources, 25 Vendor Categories)</h2>
-<div style="padding:10px 0">
-<div class="chart-bar"><div class="bar-label">Pharma Data Governance</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)">75</div></div></div>
-<div class="chart-bar"><div class="bar-label">Regulatory & Complianc</div><div class="bar-track"><div class="bar-fill" style="width:86%;background:linear-gradient(90deg,#f59e0b,#fbbf24)">65</div></div></div>
-<div class="chart-bar"><div class="bar-label">Industry Discussion</div><div class="bar-track"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,#3b82f6,#60a5fa)">57</div></div></div>
-<div class="chart-bar"><div class="bar-label">IT Outsourcing / India</div><div class="bar-track"><div class="bar-fill" style="width:74%;background:linear-gradient(90deg,#8b5cf6,#a78bfa)">56</div></div></div>
-<div class="chart-bar"><div class="bar-label">Accenture / Deloitte /</div><div class="bar-track"><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,#10b981,#34d399)">54</div></div></div>
-<div class="chart-bar"><div class="bar-label">Kneat / Pilgrim / Othe</div><div class="bar-track"><div class="bar-fill" style="width:66%;background:linear-gradient(90deg,#06b6d4,#22d3ee)">50</div></div></div>
-<div class="chart-bar"><div class="bar-label">Medidata (Dassault)</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#f97316,#fb923c)">49</div></div></div>
-<div class="chart-bar"><div class="bar-label">Salesforce Data Traini</div><div class="bar-track"><div class="bar-fill" style="width:61%;background:linear-gradient(90deg,#ec4899,#f472b6)">46</div></div></div>
-<div class="chart-bar"><div class="bar-label">IQVIA</div><div class="bar-track"><div class="bar-fill" style="width:58%;background:linear-gradient(90deg,#6366f1,#818cf8)">44</div></div></div>
-<div class="chart-bar"><div class="bar-label">SAP AI Data Usage</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#14b8a6,#2dd4bf)">43</div></div></div>
-<div class="chart-bar"><div class="bar-label">Contract & Legal</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#f43f5e,#fb7185)">43</div></div></div>
-<div class="chart-bar"><div class="bar-label">Industry Concern & Dis</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#84cc16,#a3e635)">43</div></div></div>
-<div class="chart-bar"><div class="bar-label">Microsoft Copilot Data</div><div class="bar-track"><div class="bar-fill" style="width:56%;background:linear-gradient(90deg,#0ea5e9,#38bdf8)">42</div></div></div>
-<div class="chart-bar"><div class="bar-label">LIMS Vendors</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#d946ef,#e879f9)">38</div></div></div>
-<div class="chart-bar"><div class="bar-label">GCP Data Integrity & A</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#eab308,#facc15)">38</div></div></div>
-<div class="chart-bar"><div class="bar-label">Veeva AI Data Usage</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#6b7280,#9ca3af)">36</div></div></div>
-<div class="chart-bar"><div class="bar-label">Cloud Infrastructure</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#78716c,#a8a29e)">36</div></div></div>
-<div class="chart-bar"><div class="bar-label">PV / Safety Vendors</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#dc2626,#ef4444)">36</div></div></div>
-<div class="chart-bar"><div class="bar-label">Oracle Health Sciences</div><div class="bar-track"><div class="bar-fill" style="width:46%;background:linear-gradient(90deg,#059669,#10b981)">35</div></div></div>
-<div class="chart-bar"><div class="bar-label">Regulatory / eCTD Vend</div><div class="bar-track"><div class="bar-fill" style="width:46%;background:linear-gradient(90deg,#7c3aed,#8b5cf6)">35</div></div></div>
-<div class="chart-bar"><div class="bar-label">Veeva Vault Clinical</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:linear-gradient(90deg,#db2777,#ec4899)">34</div></div></div>
-<div class="chart-bar"><div class="bar-label">GMP Data Integrity & A</div><div class="bar-track"><div class="bar-fill" style="width:34%;background:linear-gradient(90deg,#0891b2,#06b6d4)">26</div></div></div>
-<div class="chart-bar"><div class="bar-label">MasterControl</div><div class="bar-track"><div class="bar-fill" style="width:29%;background:linear-gradient(90deg,#65a30d,#84cc16)">22</div></div></div>
-<div class="chart-bar"><div class="bar-label">TrackWise / Honeywell</div><div class="bar-track"><div class="bar-fill" style="width:29%;background:linear-gradient(90deg,#c2410c,#ea580c)">22</div></div></div>
-<div class="chart-bar"><div class="bar-label">Oracle AI Data</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:linear-gradient(90deg,#4f46e5,#6366f1)">19</div></div></div>
+<div class="page">
 
-</div></div>
-<div class="sources">
-<h3>Key Sources</h3>
-<a href="https://www.salesforceben.com/salesforces-new-ai-data-setting-sparks-debate-over-what-customers-agreed-to/" target="_blank">Salesforce's New AI Data Setting Sparks Debate (SalesforceBen)</a>
-<a href="https://vantagepoint.io/blog/sf/salesforce-opt-out-customer-data-access-einstein-ai-training" target="_blank">Is Salesforce Using Your Customer Data to Train AI? (Vantage Point)</a>
-<a href="https://www.salesforceben.com/whats-brewing-at-slack-controversy-over-ai-training-policy/" target="_blank">Slack AI Training Policy Controversy (SalesforceBen)</a>
-<a href="https://www.contractpharma.com/exclusives/ai-data-security-the-83-compliance-gap-facing-pharmaceutical-companies/" target="_blank">AI Data Security: The 83% Compliance Gap (Contract Pharma)</a>
-<a href="https://ispe.org/pharmaceutical-engineering/july-august-2024/artificial-intelligence-governance-gxp-environments" target="_blank">AI Governance in GxP Environments (ISPE Pharmaceutical Engineering)</a>
-<a href="https://www.ey.com/en_ch/insights/life-sciences/gxp-and-ai-tools-compliance-validation-and-trust-in-pharma" target="_blank">GxP and AI Tools: Compliance and Trust (EY Switzerland)</a>
-<a href="https://www.gmp-compliance.org/guidelines/gmp-guideline/eu-gmp-annex-22-draft-2025-artificial-intelligence" target="_blank">EU GMP Annex 22 Draft (ECA Academy)</a>
-<a href="https://ispe.org/publications/guidance-documents/gamp-guide-artificial-intelligence" target="_blank">ISPE GAMP Guide: Artificial Intelligence</a>
+<h1>Is Your Pharmaceutical Data Training Your Vendor's AI?</h1>
+<p class="subtitle">What we found when we looked into how SaaS vendors handle pharma manufacturing and clinical data in the age of AI.</p>
+<p class="meta">Gourav Pandey | May 2026 | 1,044 sources analyzed across 120 searches, 25 vendor categories</p>
+
+<hr class="divider">
+
+<h2>1. The Question</h2>
+
+<p>A senior data manager at a recent ISPE event raised a concern that many in pharmaceutical quality and IT have been quietly thinking about: our ERP, QMS, LIMS, EDC, and pharmacovigilance systems are all moving to the cloud. The vendors running these systems are now embedding AI features everywhere. Are they using our data, our batch records, our deviations, our clinical trial data, to train their AI models?</p>
+
+<p>This is not a theoretical question. It has real regulatory, competitive, and data integrity implications for any pharmaceutical company operating under GMP, GCP, or GVP.</p>
+
+<h2>2. What We Did</h2>
+
+<p>We ran a systematic web intelligence analysis to find out what is publicly known about vendor AI data practices in pharma. The research covered:</p>
+
+<p>120 targeted searches using the SearchApi platform across 25 vendor categories, yielding 1,044 unique sources. We searched vendor-specific data policies, regulatory guidance, contract and legal considerations, industry discussion forums (LinkedIn, Reddit), and conference proceedings (ISPE, PDA, DIA). We also ran 3 Elicit academic searches for peer-reviewed literature on this topic.</p>
+
+<p>The vendors we investigated include the major platforms pharma companies rely on daily:</p>
+
+<table>
+<tr><th>Category</th><th>Vendors Covered</th><th>Sources Found</th></tr>
+<tr><td>CRM / Commercial</td><td>Salesforce, Slack</td><td>46</td></tr>
+<tr><td>ERP</td><td>SAP (S/4HANA, Joule), Oracle</td><td>62</td></tr>
+<tr><td>Quality / QMS</td><td>Veeva Vault, MasterControl, TrackWise/Honeywell Sparta, Kneat, Pilgrim, ComplianceQuest, ETQ</td><td>94</td></tr>
+<tr><td>Clinical / GCP</td><td>Medidata (Dassault), IQVIA, Oracle Health Sciences, Veeva Vault Clinical</td><td>166</td></tr>
+<tr><td>LIMS</td><td>LabWare, Thermo Fisher SampleManager, STARLIMS, Labvantage</td><td>38</td></tr>
+<tr><td>Pharmacovigilance</td><td>ArisGlobal, Oracle Argus</td><td>36</td></tr>
+<tr><td>Regulatory / eCTD</td><td>Veeva Vault RIM, IQVIA RIM, Lorenz DocuBridge</td><td>35</td></tr>
+<tr><td>Collaboration</td><td>Microsoft 365 / Copilot</td><td>42</td></tr>
+<tr><td>Cloud Infrastructure</td><td>AWS, Azure, Google Cloud</td><td>36</td></tr>
+<tr><td>Consulting / IT Services</td><td>Accenture, Deloitte, PwC, EY, KPMG, TCS, Cognizant, Infosys, Wipro, HCL</td><td>114</td></tr>
+<tr><td>Cross-cutting (GCP/GMP data integrity, industry discussion)</td><td>All</td><td>175</td></tr>
+</table>
+
+<h2>3. What We Found</h2>
+
+<h3>Salesforce: Confirmed using customer data for AI training</h3>
+<p>Salesforce's Master Service Agreement permits customer data to be used for training "global predictive AI models." This was not prominently disclosed. The Salesforce user community discovered a hidden setting in 2024 that controlled this, triggering significant backlash. An opt-out toggle was introduced in the Spring 2026 release. Data is retained up to 30 days after opt-out. For any pharma company that used Salesforce CRM before activating the opt-out, historical data may have been used.</p>
+
+<h3>Slack: Confirmed using customer messages for AI training</h3>
+<p>Slack, owned by Salesforce, confirmed that customer messages, files, and content could be used for AI/ML model training. For pharmaceutical companies using Slack for internal quality communications, manufacturing discussions, or cross-functional collaboration, this means conversations about deviations, batch failures, or supplier issues may have been incorporated into training data.</p>
+
+<h3>Microsoft 365 Copilot: Indexes everything, including GxP content</h3>
+<p>Microsoft claims it does not train foundation models on customer data. However, Copilot indexes content across SharePoint, Teams, and OneDrive to provide AI assistance. A 2025 data security report found that 90% of organizations have sensitive files accessible through Copilot. For pharmaceutical companies, this means SOPs, batch records, validation protocols, and deviation reports stored in SharePoint may be indexed and retrievable through Copilot queries if access controls are not properly configured.</p>
+
+<h3>SAP: Claims stronger protections, but details matter</h3>
+<p>SAP states that customer data is not shared with external vendors for model training, that tenant isolation is maintained, and that enterprise-grade LLMs do not retain input or output. However, SAP reserves the right to use anonymized customer data for model improvement "with explicit consent." The distinction between "not using data for external training" and "using anonymized data for internal improvement" is significant and worth clarifying with SAP directly.</p>
+
+<h3>Clinical vendors (Medidata, IQVIA): Large-scale data aggregation</h3>
+<p>Medidata's Acorn AI uses real-world and clinical trial data for synthetic control arms and AI-driven analytics. IQVIA holds the world's largest collection of healthcare data and actively uses it for commercial AI products. Both vendors aggregate data across pharmaceutical sponsors. The data governance and consent mechanisms for how this data feeds into AI models deserve scrutiny from clinical operations and GCP compliance teams.</p>
+
+<h3>QMS vendors (MasterControl, TrackWise, Kneat): AI features expanding</h3>
+<p>GMP quality management vendors are rapidly adding AI features for deviation trending, CAPA prediction, and batch record review. The data governance policies for how customer deviation and CAPA data is used in AI model development are not publicly documented in detail for most of these vendors.</p>
+
+<h3>IT service providers (TCS, Cognizant, Accenture, Deloitte): Access risk</h3>
+<p>IT outsourcing and consulting firms have deep access to pharmaceutical client systems during implementation, validation, and ongoing support. Whether these firms use patterns, architectures, or anonymized data from one client's system to train AI tools or improve services for other clients is a question that most MSAs do not explicitly address.</p>
+
+<div class="highlight">
+<p><strong>The 83% gap:</strong> According to Contract Pharma, 83% of pharmaceutical organizations have a compliance gap in AI data security. 99% have sensitive data exposed to AI tools. Only 12% list compliance violations among their top AI concerns.</p>
 </div>
+
+<h2>4. Regulatory Assessment</h2>
+
+<p>The regulatory framework has crystallized significantly in 2025-2026, though no regulation specifically addresses the scenario where a vendor uses pharmaceutical customer data for AI training:</p>
+
+<table>
+<tr><th>Regulation</th><th>Date</th><th>What It Requires</th></tr>
+<tr><td>EU GMP Annex 22</td><td>July 2025 (Draft)</td><td>Documented data governance for AI in GMP. Data provenance and lifecycle management required. Static models only for critical functions.</td></tr>
+<tr><td>FDA CSA</td><td>September 2025 (Final)</td><td>Risk-based software assurance replacing CSV. Applies to vendor-hosted AI features. Introduction of AI to an existing validated system triggers reassessment.</td></tr>
+<tr><td>ISPE GAMP AI Guide</td><td>July 2025</td><td>Supplier qualification for cloud-hosted AI must address data integrity, change notification, and uptime in service agreements.</td></tr>
+<tr><td>EU AI Act</td><td>August 2024</td><td>High-risk AI systems require training data transparency. Pharma quality applications may qualify as high-risk.</td></tr>
+<tr><td>21 CFR Part 11 / EU Annex 11</td><td>Current</td><td>ALCOA+ principles require attributable, traceable electronic records. If data leaves validated environments for AI training, the integrity chain is arguably broken.</td></tr>
+<tr><td>ICH E6(R3)</td><td>Current</td><td>GCP data integrity requirements apply to clinical data hosted in vendor EDC/CTMS systems.</td></tr>
+</table>
+
+<p>The practical question for any regulatory inspector: "How do you know your vendor is not using your GxP data to train their AI?" If you cannot answer with documented evidence, that is a potential observation.</p>
+
+<h2>5. Guidelines: What to Do</h2>
+
+<div class="action-box">
+<p><strong>Immediate (this month):</strong></p>
+<p>1. Audit all SaaS and cloud vendor contracts for AI data usage clauses.<br>
+2. If using Salesforce or Slack, verify the AI data training opt-out toggle is activated.<br>
+3. Request written confirmation from SAP on Joule and embedded AI data practices.<br>
+4. Review Microsoft Copilot access controls for SharePoint sites containing GxP documentation.<br>
+5. Inventory all GxP data residing in vendor-hosted systems (batch records, deviations, CAPAs, calibration, clinical data).</p>
 </div>
-<footer>Research by Gourav Pandey | 120 targeted searches, 1,044 unique sources across 25 vendor categories | May 2026<br>Based on publicly available evidence. Not legal advice. Verify vendor-specific practices independently.</footer>
+
+<div class="action-box">
+<p><strong>Short-term (next quarter):</strong></p>
+<p>6. Draft an AI Data Usage Addendum for all vendor contracts covering: training data rights, opt-out mechanisms, data retention after model training, notification requirements for AI feature deployment.<br>
+7. Update vendor qualification and requalification questionnaires to include AI data governance assessment.<br>
+8. Brief quality and IT leadership on regulatory expectations from Annex 22, CSA, and GAMP AI Guide.</p>
+</div>
+
+<div class="action-box">
+<p><strong>Medium-term (2026-2027):</strong></p>
+<p>9. Develop an internal policy on AI data governance for vendor-hosted systems.<br>
+10. Include AI data usage review in the internal audit program.<br>
+11. Engage with industry consortia (ISPE, PDA, EFPIA) on developing standardized vendor AI data governance frameworks.</p>
+</div>
+
+<h2>6. Conclusion</h2>
+
+<p>The question "is your pharmaceutical data training your vendor's AI?" is no longer speculative. For Salesforce and Slack customers, the answer was demonstrably yes until opt-out mechanisms were activated. For SAP, Microsoft, Veeva, Medidata, IQVIA, MasterControl, TrackWise, and others, the answer requires vendor-specific verification that most organizations have not yet performed.</p>
+
+<p>The regulatory framework now expects that organizations can answer this question with documented evidence. The 83% compliance gap in pharmaceutical AI data security suggests the industry is not yet prepared for this scrutiny.</p>
+
+<p>Organizations that act now to audit vendor contracts, verify data usage practices, and establish AI data governance policies will be positioned for both regulatory compliance and competitive advantage. Those that do not risk discovering, as the Salesforce community did, that their data has been serving purposes they never authorized.</p>
+
+<hr class="divider">
+
+<h2>Sources</h2>
+
+<p class="source"><a href="https://www.salesforceben.com/salesforces-new-ai-data-setting-sparks-debate-over-what-customers-agreed-to/" target="_blank">Salesforce's New AI Data Setting Sparks Debate Over What Customers Agreed To (SalesforceBen)</a></p>
+<p class="source"><a href="https://vantagepoint.io/blog/sf/salesforce-opt-out-customer-data-access-einstein-ai-training" target="_blank">Is Salesforce Using Your Customer Data to Train AI? (Vantage Point)</a></p>
+<p class="source"><a href="https://www.salesforceben.com/whats-brewing-at-slack-controversy-over-ai-training-policy/" target="_blank">Slack AI Training Policy Controversy (SalesforceBen)</a></p>
+<p class="source"><a href="https://www.contractpharma.com/exclusives/ai-data-security-the-83-compliance-gap-facing-pharmaceutical-companies/" target="_blank">AI Data Security: The 83% Compliance Gap Facing Pharmaceutical Companies (Contract Pharma)</a></p>
+<p class="source"><a href="https://ispe.org/pharmaceutical-engineering/july-august-2024/artificial-intelligence-governance-gxp-environments" target="_blank">Artificial Intelligence Governance in GxP Environments (ISPE Pharmaceutical Engineering)</a></p>
+<p class="source"><a href="https://www.ey.com/en_ch/insights/life-sciences/gxp-and-ai-tools-compliance-validation-and-trust-in-pharma" target="_blank">GxP and AI Tools: Compliance, Validation and Trust in Pharma (EY Switzerland)</a></p>
+<p class="source"><a href="https://www.gmp-compliance.org/guidelines/gmp-guideline/eu-gmp-annex-22-draft-2025-artificial-intelligence" target="_blank">EU GMP Annex 22: Artificial Intelligence Draft (ECA Academy)</a></p>
+<p class="source"><a href="https://ispe.org/publications/guidance-documents/gamp-guide-artificial-intelligence" target="_blank">ISPE GAMP Guide: Artificial Intelligence (ISPE)</a></p>
+<p class="source"><a href="https://www.tython.co/blog/your-salesforce-data-is-training-ai-models-right-now-heres-how-to-stop-it" target="_blank">Your Salesforce Data Is Training AI Models Right Now (Tython)</a></p>
+
+<footer>
+Research by Gourav Pandey | 1,044 sources across 25 vendor categories | May 2026<br>
+Based on publicly available evidence. Not legal advice. Verify vendor-specific practices independently.
+</footer>
+
+</div>
 </body>
 </html>

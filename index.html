@@ -61,7 +61,7 @@ footer{text-align:center;padding:30px;color:#475569;font-size:11px}
 <div class="hero">
 <h1>Is Your Pharma Data Training Your Vendor's AI?</h1>
 <p>A research briefing on SaaS vendor AI data practices in pharmaceutical manufacturing. What quality and IT leaders need to know.</p>
-<div class="badge">426 sources analyzed across 48 searches</div>
+<div class="badge">1,044 sources analyzed across 120 searches</div>
 </div>
 <div class="container">
 <div class="alert-box">
@@ -83,7 +83,12 @@ footer{text-align:center;padding:30px;color:#475569;font-size:11px}
 <div class="vendor-card"><div class="v-header"><div class="v-name">SAP</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Claims protection:</strong> Tenant isolation, no external sharing, LLMs don't retain I/O. But reserves right to use anonymized data "with consent" for model improvement.</div><div class="v-action">Request written Joule data usage confirmation</div></div>
 <div class="vendor-card"><div class="v-header"><div class="v-name">Veeva</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Unclear:</strong> AI Agents launched Dec 2025. Pharma-first positioning but limited public documentation on AI data practices post-Salesforce split.</div><div class="v-action">Request AI data governance documentation</div></div>
 <div class="vendor-card"><div class="v-header"><div class="v-name">Oracle</div><span class="risk-unk">UNKNOWN</span></div><div class="v-status"><strong>Insufficient documentation:</strong> Oracle Cloud ERP AI data usage policies for pharma manufacturing are not publicly documented in detail.</div><div class="v-action">Include in next vendor qualification audit</div></div>
-</div></div>
+<div class="vendor-card"><div class="v-header"><div class="v-name">Medidata (Dassault)</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Clinical EDC:</strong> Acorn AI uses real-world and clinical data for synthetic control arms. Medidata Rave hosts clinical trial data for hundreds of pharma sponsors. AI features expanding.</div><div class="v-action">Audit Acorn AI data usage for your trials</div></div>
+<div class="vendor-card"><div class="v-header"><div class="v-name">IQVIA</div><span class="risk-med">MEDIUM-HIGH</span></div><div class="v-status"><strong>Massive data:</strong> IQVIA holds the world's largest collection of healthcare data. Connected Intelligence and OCE platforms use AI. Real-world data commercially aggregated.</div><div class="v-action">Verify data anonymization for your datasets</div></div>
+<div class="vendor-card"><div class="v-header"><div class="v-name">MasterControl / TrackWise</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>QMS data:</strong> Deviation, CAPA, batch record data in cloud QMS. Both vendors adding AI features. Data governance for AI use not publicly documented.</div><div class="v-action">Request AI data policy from QMS vendor</div></div>
+<div class="vendor-card"><div class="v-header"><div class="v-name">IT Service Providers</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Access risk:</strong> TCS, Cognizant, Infosys, Accenture, Deloitte have deep access to client pharma systems during implementation and support. AI training on client data patterns is a concern.</div><div class="v-action">Review MSA AI clauses with service providers</div></div>
+<div class="vendor-card"><div class="v-header"><div class="v-name">LIMS Vendors</div><span class="risk-unk">UNKNOWN</span></div><div class="v-status"><strong>Lab data:</strong> LabWare, Thermo Fisher SampleManager, STARLIMS hold analytical and stability data. AI features being added but data policies unclear.</div><div class="v-action">Include in vendor qualification audit</div></div>
+<div class="vendor-card"><div class="v-header"><div class="v-name">PV / Safety Vendors</div><span class="risk-med">MEDIUM</span></div><div class="v-status"><strong>Safety data:</strong> ArisGlobal, Oracle Argus hold pharmacovigilance case data. AI-powered signal detection uses aggregated safety data across customers.</div><div class="v-action">Verify safety data isolation and AI training policies</div></div></div></div>
 <div class="section">
 <h2>The Five Risks for Pharma Quality Leaders</h2>
 <div class="risk-item"><h3>Risk 1: GxP Manufacturing Data in Training Pipelines</h3><p>Batch records, deviation data, CAPA records, and process parameters in ERP systems may flow into vendor AI training. Ask your vendor: "Does any component of your AI use our tenant data for training models that serve other customers?"</p></div>
@@ -112,17 +117,34 @@ footer{text-align:center;padding:30px;color:#475569;font-size:11px}
 <div class="action-item"><div class="a-title">Brief quality leadership on regulatory expectations</div><div class="a-desc">Align on Annex 22, CSA, and GAMP AI Guide requirements for vendor-hosted AI</div></div>
 </div></div>
 <div class="section">
-<h2>Research Coverage (426 Sources)</h2>
+<h2>Research Coverage (1,044 Sources, 25 Vendor Categories)</h2>
 <div style="padding:10px 0">
-<div class="chart-bar"><div class="bar-label">Pharma Governance</div><div class="bar-track"><div class="bar-fill" style="width:90%;background:linear-gradient(90deg,#ef4444,#f87171)">75</div></div></div>
-<div class="chart-bar"><div class="bar-label">Regulatory</div><div class="bar-track"><div class="bar-fill" style="width:78%;background:linear-gradient(90deg,#f59e0b,#fbbf24)">65</div></div></div>
-<div class="chart-bar"><div class="bar-label">Industry Discussion</div><div class="bar-track"><div class="bar-fill" style="width:68%;background:linear-gradient(90deg,#3b82f6,#60a5fa)">57</div></div></div>
-<div class="chart-bar"><div class="bar-label">Salesforce</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:linear-gradient(90deg,#8b5cf6,#a78bfa)">46</div></div></div>
-<div class="chart-bar"><div class="bar-label">SAP</div><div class="bar-track"><div class="bar-fill" style="width:52%;background:linear-gradient(90deg,#10b981,#34d399)">43</div></div></div>
-<div class="chart-bar"><div class="bar-label">Contract/Legal</div><div class="bar-track"><div class="bar-fill" style="width:52%;background:linear-gradient(90deg,#06b6d4,#22d3ee)">43</div></div></div>
-<div class="chart-bar"><div class="bar-label">Microsoft</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#f97316,#fb923c)">42</div></div></div>
-<div class="chart-bar"><div class="bar-label">Veeva</div><div class="bar-track"><div class="bar-fill" style="width:43%;background:linear-gradient(90deg,#ec4899,#f472b6)">36</div></div></div>
-<div class="chart-bar"><div class="bar-label">Oracle</div><div class="bar-track"><div class="bar-fill" style="width:23%;background:linear-gradient(90deg,#6b7280,#9ca3af)">19</div></div></div>
+<div class="chart-bar"><div class="bar-label">Pharma Data Governance</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)">75</div></div></div>
+<div class="chart-bar"><div class="bar-label">Regulatory & Complianc</div><div class="bar-track"><div class="bar-fill" style="width:86%;background:linear-gradient(90deg,#f59e0b,#fbbf24)">65</div></div></div>
+<div class="chart-bar"><div class="bar-label">Industry Discussion</div><div class="bar-track"><div class="bar-fill" style="width:76%;background:linear-gradient(90deg,#3b82f6,#60a5fa)">57</div></div></div>
+<div class="chart-bar"><div class="bar-label">IT Outsourcing / India</div><div class="bar-track"><div class="bar-fill" style="width:74%;background:linear-gradient(90deg,#8b5cf6,#a78bfa)">56</div></div></div>
+<div class="chart-bar"><div class="bar-label">Accenture / Deloitte /</div><div class="bar-track"><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,#10b981,#34d399)">54</div></div></div>
+<div class="chart-bar"><div class="bar-label">Kneat / Pilgrim / Othe</div><div class="bar-track"><div class="bar-fill" style="width:66%;background:linear-gradient(90deg,#06b6d4,#22d3ee)">50</div></div></div>
+<div class="chart-bar"><div class="bar-label">Medidata (Dassault)</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:linear-gradient(90deg,#f97316,#fb923c)">49</div></div></div>
+<div class="chart-bar"><div class="bar-label">Salesforce Data Traini</div><div class="bar-track"><div class="bar-fill" style="width:61%;background:linear-gradient(90deg,#ec4899,#f472b6)">46</div></div></div>
+<div class="chart-bar"><div class="bar-label">IQVIA</div><div class="bar-track"><div class="bar-fill" style="width:58%;background:linear-gradient(90deg,#6366f1,#818cf8)">44</div></div></div>
+<div class="chart-bar"><div class="bar-label">SAP AI Data Usage</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#14b8a6,#2dd4bf)">43</div></div></div>
+<div class="chart-bar"><div class="bar-label">Contract & Legal</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#f43f5e,#fb7185)">43</div></div></div>
+<div class="chart-bar"><div class="bar-label">Industry Concern & Dis</div><div class="bar-track"><div class="bar-fill" style="width:57%;background:linear-gradient(90deg,#84cc16,#a3e635)">43</div></div></div>
+<div class="chart-bar"><div class="bar-label">Microsoft Copilot Data</div><div class="bar-track"><div class="bar-fill" style="width:56%;background:linear-gradient(90deg,#0ea5e9,#38bdf8)">42</div></div></div>
+<div class="chart-bar"><div class="bar-label">LIMS Vendors</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#d946ef,#e879f9)">38</div></div></div>
+<div class="chart-bar"><div class="bar-label">GCP Data Integrity & A</div><div class="bar-track"><div class="bar-fill" style="width:50%;background:linear-gradient(90deg,#eab308,#facc15)">38</div></div></div>
+<div class="chart-bar"><div class="bar-label">Veeva AI Data Usage</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#6b7280,#9ca3af)">36</div></div></div>
+<div class="chart-bar"><div class="bar-label">Cloud Infrastructure</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#78716c,#a8a29e)">36</div></div></div>
+<div class="chart-bar"><div class="bar-label">PV / Safety Vendors</div><div class="bar-track"><div class="bar-fill" style="width:48%;background:linear-gradient(90deg,#dc2626,#ef4444)">36</div></div></div>
+<div class="chart-bar"><div class="bar-label">Oracle Health Sciences</div><div class="bar-track"><div class="bar-fill" style="width:46%;background:linear-gradient(90deg,#059669,#10b981)">35</div></div></div>
+<div class="chart-bar"><div class="bar-label">Regulatory / eCTD Vend</div><div class="bar-track"><div class="bar-fill" style="width:46%;background:linear-gradient(90deg,#7c3aed,#8b5cf6)">35</div></div></div>
+<div class="chart-bar"><div class="bar-label">Veeva Vault Clinical</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:linear-gradient(90deg,#db2777,#ec4899)">34</div></div></div>
+<div class="chart-bar"><div class="bar-label">GMP Data Integrity & A</div><div class="bar-track"><div class="bar-fill" style="width:34%;background:linear-gradient(90deg,#0891b2,#06b6d4)">26</div></div></div>
+<div class="chart-bar"><div class="bar-label">MasterControl</div><div class="bar-track"><div class="bar-fill" style="width:29%;background:linear-gradient(90deg,#65a30d,#84cc16)">22</div></div></div>
+<div class="chart-bar"><div class="bar-label">TrackWise / Honeywell</div><div class="bar-track"><div class="bar-fill" style="width:29%;background:linear-gradient(90deg,#c2410c,#ea580c)">22</div></div></div>
+<div class="chart-bar"><div class="bar-label">Oracle AI Data</div><div class="bar-track"><div class="bar-fill" style="width:25%;background:linear-gradient(90deg,#4f46e5,#6366f1)">19</div></div></div>
+
 </div></div>
 <div class="sources">
 <h3>Key Sources</h3>
@@ -136,6 +158,6 @@ footer{text-align:center;padding:30px;color:#475569;font-size:11px}
 <a href="https://ispe.org/publications/guidance-documents/gamp-guide-artificial-intelligence" target="_blank">ISPE GAMP Guide: Artificial Intelligence</a>
 </div>
 </div>
-<footer>Research by Gourav Pandey | 48 targeted searches, 426 unique sources | May 2026<br>Based on publicly available evidence. Not legal advice. Verify vendor-specific practices independently.</footer>
+<footer>Research by Gourav Pandey | 120 targeted searches, 1,044 unique sources across 25 vendor categories | May 2026<br>Based on publicly available evidence. Not legal advice. Verify vendor-specific practices independently.</footer>
 </body>
 </html>
